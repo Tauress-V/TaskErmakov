@@ -1,0 +1,9 @@
+docker,port,memory_gb,disk_gb,expected,actual
+1,8080,8,50,READY,
+1,1024,4,10,READY,
+0,8080,8,50,NOT READY: no docker,
+1,80,8,50,NOT READY: bad port,
+1,8080,3,50,NOT READY: low memory,
+1,8080,8,9,NOT READY: low disk,
+0,80,1,1,NOT READY: no docker,
+2,8080,8,50,ERROR,

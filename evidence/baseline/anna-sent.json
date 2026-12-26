@@ -1,0 +1,100 @@
+{
+    "release": "5.3.2 (Build: 20261207)",
+    "url": "http://localhost:8080",
+    "course": "COURSE1",
+    "courseid": 2,
+    "language": "ru",
+    "completion": true,
+    "mailpit": true,
+    "activities": [
+        {
+            "cm": 4,
+            "type": "page",
+            "view": true,
+            "grade": false,
+            "mp4bytes": "541382"
+        },
+        {
+            "cm": 5,
+            "type": "quiz",
+            "view": false,
+            "grade": true,
+            "questions": 5
+        },
+        {
+            "cm": 6,
+            "type": "assign",
+            "view": false,
+            "grade": false,
+            "submit": true
+        }
+    ],
+    "users": {
+        "teacher": {
+            "lang": "ru",
+            "roles": [
+                "editingteacher"
+            ]
+        },
+        "anna": {
+            "lang": "ru",
+            "roles": [
+                "student"
+            ],
+            "page": 1,
+            "quiz": 1,
+            "assign": 1,
+            "percent": 100,
+            "score": 5,
+            "submission": "submitted"
+        },
+        "boris": {
+            "lang": "ru",
+            "roles": [
+                "student"
+            ],
+            "page": 1,
+            "quiz": 0,
+            "assign": 0,
+            "percent": 33.33,
+            "score": null,
+            "submission": null
+        },
+        "seektest": {
+            "lang": "ru",
+            "roles": [
+                "student"
+            ],
+            "page": 1,
+            "quiz": 0,
+            "assign": 0,
+            "percent": 33.33,
+            "score": null,
+            "submission": null
+        },
+        "worktest": {
+            "lang": "ru",
+            "roles": [
+                "student"
+            ],
+            "page": 0,
+            "quiz": 0,
+            "assign": 1,
+            "percent": 33.33,
+            "score": null,
+            "submission": "submitted"
+        },
+        "quiztest": {
+            "lang": "ru",
+            "roles": [
+                "student"
+            ],
+            "page": 0,
+            "quiz": 1,
+            "assign": 0,
+            "percent": 33.33,
+            "score": 0,
+            "submission": null
+        }
+    }
+}

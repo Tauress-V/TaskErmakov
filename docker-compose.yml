@@ -1,0 +1,56 @@
+name: ${COMPOSE_PROJECT_NAME:-moodle-case}
+services:
+  postgres:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: moodle
+      POSTGRES_USER: moodle
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in settings.env}
+    volumes:
+      - db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U moodle -d moodle"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  mailpit:
+    image: axllent/mailpit:v1.35.1
+    ports:
+      - "127.0.0.1:${MAIL_PORT:-8025}:8025"
+
+  moodle:
+    image: erseco/alpine-moodle:v5.3.2
+    depends_on:
+      postgres:
+        condition: service_healthy
+      mailpit:
+        condition: service_started
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      SITE_URL: http://localhost:${PORT:-8080}
+      DB_TYPE: pgsql
+      DB_HOST: postgres
+      DB_NAME: moodle
+      DB_USER: moodle
+      DB_PASS: ${DB_PASSWORD:?Set DB_PASSWORD in settings.env}
+      MOODLE_SITENAME: COURSE1-Lab
+      MOODLE_USERNAME: admin
+      MOODLE_PASSWORD: ${ADMIN_PASSWORD:?Set ADMIN_PASSWORD in settings.env}
+      MOODLE_EMAIL: admin@example.com
+      MOODLE_MAIL_NOREPLY_ADDRESS: noreply@example.com
+      SMTP_HOST: "mailpit"
+      SMTP_PORT: "1025"
+      SMTP_USER: ""
+      SMTP_PASSWORD: ""
+      SMTP_PROTOCOL: ""
+      AUTO_UPDATE_MOODLE: "false"
+    volumes:
+      - data:/var/www/moodledata
+      - html:/var/www/html
+      - ./04-public-port.sh:/docker-entrypoint-init.d/04-public-port.sh:ro
+volumes:
+  db:
+  data:
+  html:

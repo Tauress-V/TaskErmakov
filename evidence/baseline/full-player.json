@@ -1,0 +1,55 @@
+{
+  "who": "boris",
+  "action": "full",
+  "start": {
+    "time": 0,
+    "duration": 119.97532879818594,
+    "paused": true,
+    "ended": false,
+    "rate": 1,
+    "error": 0,
+    "played": [],
+    "events": [
+      [
+        "loadedmetadata",
+        0
+      ]
+    ]
+  },
+  "end": {
+    "time": 119.97532879818594,
+    "duration": 119.97532879818594,
+    "paused": true,
+    "ended": true,
+    "rate": 1,
+    "error": 0,
+    "played": [
+      [
+        0,
+        119.97532879818594
+      ]
+    ],
+    "events": [
+      [
+        "loadedmetadata",
+        0
+      ],
+      [
+        "play",
+        0
+      ],
+      [
+        "playing",
+        0
+      ],
+      [
+        "pause",
+        119.98
+      ],
+      [
+        "ended",
+        119.98
+      ]
+    ]
+  }
+}
